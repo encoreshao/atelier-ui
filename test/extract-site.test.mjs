@@ -1,0 +1,56 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { createServer } from "node:http";
+import { readFileSync, existsSync, mkdtempSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+import { extract } from "../skills/atelier-ui/scripts/extract-site.mjs";
+import { findChrome } from "../skills/atelier-ui/scripts/cdp.mjs";
+
+const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+const cli = join(root, "skills/atelier-ui/scripts/extract-site.mjs");
+
+test("refuses non-http URLs", () => {
+  for (const url of ["file:///etc/passwd", "javascript:alert(1)", "not a url"]) {
+    const r = spawnSync(process.execPath, [cli, url], { encoding: "utf8" });
+    assert.equal(r.status, 2, url);
+  }
+});
+
+test("extracts tokens, type, spacing, radius, motion, breakpoints and brand assets", { skip: !findChrome() && "Chrome not found", timeout: 120_000 }, async () => {
+  const html = readFileSync(join(root, "evals/fixtures/pages/site.html"));
+  const server = createServer((_, res) => res.end(html)).listen(0);
+  const url = `http://127.0.0.1:${server.address().port}/`;
+  const out = mkdtempSync(join(tmpdir(), "atelier-extract-"));
+  try {
+    const r = await extract([url], { out });
+    const p = r.pages[0];
+    assert.equal(p.customProperties["--primary"], "#0f766e");
+    assert.equal(p.customProperties["--radius"], "8px");
+    assert.equal(p.type.h1.size, "40px");
+    assert.equal(p.type.h1.weight, "700");
+    assert.match(p.type.h1.family, /Helvetica/);
+    assert.match(p.type.body.family, /Georgia/);
+    assert.equal(p.type.body.size, "16px");
+    assert.ok(p.spacing.slice(0, 4).some((s) => s.value === "24px"));
+    assert.equal(p.radii[0].value, "8px");
+    assert.ok(p.colors.background.some((c) => c.value === "#ffffff"));
+    assert.ok(p.colors.text.some((c) => c.value === "#111827"));
+    assert.ok(p.colors.accent.some((c) => c.value === "#0f766e"));
+    assert.ok(p.motion.some((m) => m.value === "0.15s"));
+    assert.equal(p.easing[0].value, "cubic-bezier(0.4, 0, 0.2, 1)");
+    assert.deepEqual(p.breakpoints.map((b) => b.value), ["768px", "1200px"]);
+    assert.equal(p.layout.maxWidths[0].value, "1120px");
+    assert.equal(p.components.buttons[0].radius, "8px");
+    assert.equal(p.dark.supported, true);
+    assert.equal(p.dark.background, "#0b0f14");
+    assert.equal(p.brand.siteName, "Fixture Co");
+    assert.equal(p.brand.themeColor, "#0f766e");
+    assert.ok(p.brand.logos.length >= 1);
+    for (const shot of ["page1-1440.png", "page1-390.png"]) assert.ok(existsSync(join(out, shot)), shot);
+  } finally {
+    server.close();
+  }
+});

@@ -1,0 +1,25 @@
+{
+  "name": "atelier-ui",
+  "version": "0.1.0",
+  "description": "Makes AI-generated frontend UI look and work like a designer made it: build, steer and audit pages against your PRODUCT.md and DESIGN.md, verified with a slop linter and a headless browser check.",
+  "author": { "name": "Encore Shao", "url": "https://github.com/encoreshao" },
+  "homepage": "https://github.com/encoreshao/atelier-ui",
+  "repository": "https://github.com/encoreshao/atelier-ui",
+  "license": "MIT",
+  "keywords": ["frontend", "ui", "ux", "design-system", "accessibility", "skills"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Atelier UI",
+    "shortDescription": "Designer-quality UI from your coding agent.",
+    "longDescription": "Makes AI-generated frontend UI look and work like a designer made it: build, steer and audit pages against your PRODUCT.md and DESIGN.md, verified with a slop linter and a headless browser check.",
+    "developerName": "Encore Shao",
+    "category": "Design",
+    "capabilities": [],
+    "websiteURL": "https://github.com/encoreshao/atelier-ui",
+    "defaultPrompt": [
+      "Build the orders table page with filters and bulk actions.",
+      "Make this dashboard quieter and verify it in the browser.",
+      "Audit the settings page for UI quality and accessibility."
+    ]
+  }
+}

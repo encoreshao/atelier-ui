@@ -1,0 +1,15 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "atelier-ui",
+  "description": "Makes AI-generated frontend UI look and work like a designer made it: build, steer and audit pages against your PRODUCT.md and DESIGN.md, verified with a slop linter and a headless browser check.",
+  "owner": { "name": "Encore Shao", "url": "https://github.com/encoreshao" },
+  "plugins": [
+    {
+      "name": "atelier-ui",
+      "description": "Makes AI-generated frontend UI look and work like a designer made it: build, steer and audit pages against your PRODUCT.md and DESIGN.md, verified with a slop linter and a headless browser check.",
+      "version": "0.1.0",
+      "source": "./",
+      "category": "design"
+    }
+  ]
+}

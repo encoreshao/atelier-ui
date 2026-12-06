@@ -1,0 +1,5 @@
+node_modules/
+.atelier/state.json
+.atelier/verify/
+.atelier/open-findings.md
+.atelier/extract/

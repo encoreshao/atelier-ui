@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fixture Co</title>
+<meta property="og:site_name" content="Fixture Co">
+<meta name="theme-color" content="#0f766e">
+<style>
+  :root { --background: #ffffff; --foreground: #111827; --primary: #0f766e; --radius: 8px; --space: 8px; }
+  @media (prefers-color-scheme: dark) { :root { --background: #0b0f14; --foreground: #e5e7eb; } }
+  @media (min-width: 768px) { .grid { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1200px) { .grid { gap: 32px; } }
+  body { margin: 0; background: var(--background); color: var(--foreground); font: 16px/1.5 Georgia, serif; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 24px; }
+  h1 { font: 700 40px/1.1 Helvetica, Arial, sans-serif; letter-spacing: -0.02em; margin: 0 0 16px; }
+  h2 { font: 600 28px/1.2 Helvetica, Arial, sans-serif; margin: 0 0 16px; }
+  .grid { display: grid; gap: 24px; }
+  .card { border: 1px solid #e5e7eb; border-radius: var(--radius); padding: 24px; box-shadow: 0 1px 2px rgba(0,0,0,.06); }
+  .btn { background: var(--primary); color: #fff; border: 0; border-radius: var(--radius); padding: 8px 16px; font: 600 14px/1.4 Helvetica, Arial, sans-serif; transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1), color 150ms ease; }
+  .logo { width: 32px; height: 32px; }
+</style>
+</head>
+<body>
+  <header class="wrap"><img class="logo" alt="Fixture Co logo" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'/%3E"></header>
+  <main class="wrap">
+    <h1>Fixture headline</h1>
+    <p>Body copy that is long enough to count as the main reading text on this page.</p>
+    <div class="grid">
+      <section class="card"><h2>First</h2><p>Card text one.</p><button class="btn">Get started</button></section>
+      <section class="card"><h2>Second</h2><p>Card text two.</p><button class="btn">Learn more</button></section>
+    </div>
+  </main>
+</body>
+</html>

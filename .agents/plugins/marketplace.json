@@ -1,0 +1,12 @@
+{
+  "name": "atelier-ui",
+  "interface": { "displayName": "Atelier UI" },
+  "plugins": [
+    {
+      "name": "atelier-ui",
+      "source": { "source": "url", "url": "https://github.com/encoreshao/atelier-ui.git", "ref": "main" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Design"
+    }
+  ]
+}

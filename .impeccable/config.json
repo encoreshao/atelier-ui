@@ -1,0 +1,44 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "evals/fixtures/pages/bad.html"
+        ],
+        "createdAt": "2026-12-06T06:56:20.175Z",
+        "reason": "Claude: seeded-bad test fixture; test/verify-browser.test.mjs asserts this low-contrast text is detected"
+      },
+      {
+        "rule": "ai-color-palette",
+        "value": "*",
+        "files": [
+          "evals/fixtures/bad/purple-blue-gradient.tsx"
+        ],
+        "createdAt": "2026-12-06T06:56:20.192Z",
+        "reason": "Claude: seeded-bad test fixture; test/lint-slop.test.mjs asserts the purple-blue-gradient rule fires on it"
+      },
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "files": [
+          "evals/seed/index.html"
+        ],
+        "createdAt": "2026-12-06T07:00:28.660Z",
+        "reason": "Claude: eval seed fixture; Operate mode's DESIGN.md specifies a familiar system sans, Inter is never loaded (no network), and in-flight eval runs copied this seed"
+      },
+      {
+        "rule": "overused-font",
+        "value": "helvetica",
+        "files": [
+          "evals/fixtures/pages/site.html"
+        ],
+        "createdAt": "2026-12-06T07:38:55.133229Z",
+        "reason": "Claude: test fixture; test/extract-site.test.mjs asserts the extractor reads Helvetica as the h1 family"
+      }
+    ]
+  }
+}

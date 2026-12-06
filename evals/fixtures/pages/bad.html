@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>verify-browser fixture</title>
+<style>
+  body { margin: 0; font: 16px/1.5 system-ui, sans-serif; background: #fff; color: #111; }
+  h1 { font-size: 2rem; }
+  .faint { color: #bbb; }
+  .wide { width: 500px; height: 20px; background: #eee; }
+  .hero { background: linear-gradient(90deg, #222, #555); color: #fff; padding: 8px; }
+  .chip { border: 1px solid #ccc; background: #fff; padding: 4px 8px; }
+  .chip:focus { outline: none; }
+  .ok:focus-visible { outline: 2px solid #1d4ed8; outline-offset: 2px; }
+  .oklch-faint { color: oklch(0.85 0 0); }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .veil { background: rgba(0, 0, 0, 0.5); color: #555; padding: 4px; }
+  .spin { width: 10px; height: 10px; background: #111; animation: spin 1s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+  <h1>Readable heading</h1>
+  <p class="faint">Low contrast paragraph text</p>
+  <p class="oklch-faint">OKLCH faint text</p>
+  <span class="sr-only">Hidden label text that is long enough to overflow</span>
+  <p class="veil">Text on a translucent veil</p>
+  <div class="wide"></div>
+  <p class="hero">Text on a gradient</p>
+  <a class="ok" href="#a">Good link</a>
+  <button class="chip">No focus ring</button>
+  <div class="spin"></div>
+  <script>console.error("fixture boom");</script>
+<nextjs-portal tabindex="0"></nextjs-portal>
+</body>
+</html>
