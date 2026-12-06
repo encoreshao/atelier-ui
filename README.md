@@ -16,19 +16,34 @@ Works with any stack. Best tested on React, Next.js, Tailwind and shadcn, and on
 
 ## Quick start
 
-**1. Install** as a plugin:
+**1. Install** as a plugin.
 
-| Agent | Install |
-|---|---|
-| Claude Code | `/plugin marketplace add encoreshao/atelier-ui`, then `/plugin install atelier-ui@atelier-ui` |
-| Codex | `codex plugin marketplace add encoreshao/atelier-ui`, then `codex plugin add atelier-ui@atelier-ui`; start a new session |
-| Gemini CLI | `gemini extensions install https://github.com/encoreshao/atelier-ui` |
+**Claude Code**, inside a session:
 
-Update with `/plugin update atelier-ui`, `codex plugin update atelier-ui` or `gemini extensions update atelier-ui`.
+```
+/plugin marketplace add encoreshao/atelier-ui
+/plugin install atelier-ui@atelier-ui
+```
+
+Or from your terminal:
+
+```sh
+claude plugin marketplace add encoreshao/atelier-ui
+claude plugin install atelier-ui@atelier-ui
+```
+
+Restart Claude Code to load it. Update with `claude plugin update atelier-ui` (restart again); remove with `claude plugin uninstall atelier-ui`. If you had the skill copied or symlinked into `~/.claude/skills/atelier-ui`, delete that first so it doesn't load twice.
+
+**Other agents:**
+
+| Agent | Install | Update |
+|---|---|---|
+| Codex | `codex plugin marketplace add encoreshao/atelier-ui`, then `codex plugin add atelier-ui@atelier-ui`; start a new session | `codex plugin update atelier-ui` |
+| Gemini CLI | `gemini extensions install https://github.com/encoreshao/atelier-ui` | `gemini extensions update atelier-ui` |
 
 Without a plugin system, copy `skills/atelier-ui` into your agent's skills folder (`~/.claude/skills/`, `~/.agents/skills/`, or `<your-repo>/.claude/skills/`). From a clone, a symlink keeps it current: `ln -s "$PWD/skills/atelier-ui" ~/.claude/skills/atelier-ui`.
 
-**2. Open your app's repo in your agent and just ask.** The skill picks the right route from the request. No commands to learn. You can also call it directly, for example `/atelier-ui` in Claude Code.
+**2. Open your app's repo in your agent and just ask.** The skill picks the right route from the request. No commands to learn. You can also call it directly: `/atelier-ui:atelier-ui` in Claude Code with the plugin, `/atelier-ui` with a copied skill.
 
 **3. First time in a repo?** Ask: *"Set up PRODUCT.md and DESIGN.md for this repo."* atelier-ui reads your code and tokens, asks up to five questions, and shows you both files before writing them.
 
