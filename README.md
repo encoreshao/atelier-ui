@@ -1,8 +1,12 @@
 # atelier-ui
 
-![atelier-ui: makes the UI your coding agent generates look and work like a designer made it. Lint and browser checks for Claude Code, Codex and Gemini CLI.](.github/social-preview.png)
+![A printout of a typical AI-generated landing page, marked up in red pencil: the gradient word circled, the glowing button flagged for having no focus ring, the fake logo strip crossed out.](.github/social-preview.png)
 
-Your coding agent can build a page in seconds, but it often looks generic: purple gradients, cards inside cards, missing focus states, layouts that break on a phone. **atelier-ui** teaches the agent to design like a careful designer, follow your product's own style, and check its work in a real browser before saying it's done.
+Coding agents are quick at building UI and careless about how it looks. Ask for a landing page and you get the page everyone gets: a dark hero, a glowing button, one gradient word in the headline, a row of logos from companies that have never heard of you. It works. Nobody would mistake it for something a designer made.
+
+atelier-ui gives your agent the habits of a good designer. Before it builds, it learns who your product is for and how it already looks. While it builds, it reuses your components and colours and stays away from the defaults that make a page look generated. Before it says it's done, it opens the page in a real browser and tries it on a phone, with a keyboard and in dark mode. When it couldn't check something, it tells you.
+
+An atelier is a workshop where work gets looked at closely before it leaves the room. That's the idea.
 
 Works with Claude Code, Codex and Gemini CLI, on any web stack. Best on React, Next.js, Tailwind, shadcn and Rails views.
 
@@ -34,7 +38,7 @@ Needs Node 20 or later. The browser check also needs Chrome.
 
 ## Use it
 
-Open your app's repo and ask in plain words. There are no commands to learn.
+Open your app's repo and ask the way you'd ask a colleague. There are no commands to learn.
 
 | You say | It does |
 |---|---|
@@ -47,15 +51,17 @@ Open your app's repo and ask in plain words. There are no commands to learn.
 | "Generate a DESIGN.md from https://our-site.com" | Measures your live site's colours, fonts and spacing |
 | "Our DESIGN.md is out of date, improve it" | Suggests updates based on how your code really looks |
 
-## What you get
+## What changes
 
-- **Less generic UI.** It avoids common tell-tale defaults, and knows when one is actually right for your product.
-- **Your style, not its taste.** It reads `PRODUCT.md` and `DESIGN.md` in your repo, reuses your components and colours, and never adds a second palette.
-- **Checked, not guessed.** It looks for problems in the code, then opens the page in a headless browser: four screen sizes, keyboard focus, colour contrast, dark mode and reduced motion.
-- **An honest report.** Every task ends with what changed and what was checked. Anything it couldn't check is listed as not checked.
-- **A design system that keeps up.** It notes values and patterns your design docs don't cover, and suggests updates. You approve every change.
+Your pages stop looking like everyone else's. The skill knows the usual giveaways (gradient headlines, cards inside cards, an icon tile over every heading, invented testimonials) and steers around them, unless your product has a real reason for one.
 
-## FAQ
+It follows the design you already have. Two short files at the root of your repo, `PRODUCT.md` and `DESIGN.md`, say who the product is for and how it looks. The skill reads them on every task and offers to write them the first time.
+
+It checks its own work. A linter catches problems in the code, and a headless browser catches the rest: a layout that breaks on a small phone, a button you can't reach with the keyboard, grey text too faint to read, a dark mode nobody tried. Each task ends with a short note on what changed, what was checked and what wasn't.
+
+Your design system keeps up. When a page needs a colour or pattern your docs don't cover, the skill writes it down. Later it can turn those notes into suggested edits to `DESIGN.md`. Nothing changes without your say-so.
+
+## Questions
 
 **Do I need PRODUCT.md and DESIGN.md first?** No. It works from your existing code and offers to write them once.
 
