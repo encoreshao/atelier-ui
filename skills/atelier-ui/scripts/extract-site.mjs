@@ -95,10 +95,13 @@ function probe() {
   const fill = (el, s) => hex(s.backgroundColor) || hex(getComputedStyle(el, "::before").backgroundColor) || hex(getComputedStyle(el, "::after").backgroundColor);
   const label = (el) => (el.innerText || el.value || el.getAttribute("aria-label") || "").trim().replace(/\s+/g, " ").slice(0, 80);
   const sig = (el) => { const s = getComputedStyle(el); const r = el.getBoundingClientRect(); return { background: fill(el, s), color: hex(s.color), radius: s.borderTopLeftRadius, padding: `${s.paddingTop} ${s.paddingRight}`, height: `${Math.round(r.height)}px`, border: parseFloat(s.borderTopWidth) ? `${s.borderTopWidth} ${hex(s.borderTopColor)}` : "none", shadow: s.boxShadow, font: `${s.fontWeight} ${s.fontSize}` }; };
+  // Hashed class names hide intent; a short, padded, rounded link with a solid fill reads as a button.
+  const looksLikeButton = (el) => { if (!el.matches("a")) return false; const s = getComputedStyle(el), f = fill(el, s); return !!f && !f.includes("@") && parseFloat(s.paddingLeft) >= 8 && parseFloat(s.borderTopLeftRadius) > 0 && label(el).length <= 30; };
+  const solidFill = (x) => x.background && !x.background.includes("@");
   const uniq = (list) => { const seen = new Set(); return list.filter((x) => { const k = JSON.stringify(x); if (seen.has(k)) return false; seen.add(k); return true; }); };
   const components = {
-    buttons: uniq(els.filter((el) => { const r = el.getBoundingClientRect(); return el.matches("button, [role=button], input[type=submit], a[class*=btn], a[class*=button]") && r.height >= 24 && r.width >= 40 && label(el); }).map(sig)).slice(0, 6),
-    inputs: uniq(els.filter((el) => el.matches("input:not([type=hidden]):not([type=submit]):not([type=checkbox]):not([type=radio]), select, textarea")).map(sig)).slice(0, 4),
+    buttons: uniq(els.filter((el) => { const r = el.getBoundingClientRect(); return (el.matches("button, [role=button], input[type=submit], a[class*=btn i], a[class*=button i]") || looksLikeButton(el)) && r.height >= 24 && r.width >= 40 && label(el); }).map(sig)).sort((a, b) => !!solidFill(b) - !!solidFill(a)).slice(0, 6),
+    inputs: uniq(els.filter((el) => { const h = el.getBoundingClientRect().height; return h >= 20 && h <= 120; }).filter((el) => el.matches("input:not([type=hidden]):not([type=submit]):not([type=checkbox]):not([type=radio]), select, textarea")).map(sig)).slice(0, 4),
     cards: uniq(els.filter((el) => { const s = getComputedStyle(el); const r = el.getBoundingClientRect(); return parseFloat(s.borderTopLeftRadius) > 0 && (parseFloat(s.borderTopWidth) >= 1 || s.boxShadow !== "none") && r.width * r.height > 10000 && !el.matches("button, a, input"); }).map(sig)).slice(0, 4),
   };
 
@@ -112,10 +115,10 @@ function probe() {
 
   const labels = (sel, n) => [...new Set(els.filter((el) => el.matches(sel)).map(label).filter(Boolean))].slice(0, n);
   const prose = els.filter((el) => el.matches("main p, article p, section p, p")).map((el) => el.innerText.trim()).join(" ").split(/\s+/).slice(0, 1500).join(" ");
-  const voice = { headings: labels("h1, h2, h3", 12), buttons: labels("button, [role=button], a[class*=btn], a[class*=button], input[type=submit]", 12), nav: labels("header a, nav a", 12), labels: labels("label", 8), prose };
+  const voice = { headings: labels("h1, h2, h3", 12), buttons: labels("button, [role=button], a[class*=btn i], a[class*=button i], input[type=submit]", 12), nav: labels("header a, nav a", 12), labels: labels("label", 8), prose };
 
   // Mark one element per state target so the caller can force :hover and :focus-visible on it.
-  const btnTarget = els.find((el) => { const r = el.getBoundingClientRect(); return el.matches("button, [role=button], a[class*=btn], a[class*=button], input[type=submit]") && r.height >= 24 && fill(el, getComputedStyle(el)); });
+  const btnTarget = els.find((el) => { const r = el.getBoundingClientRect(); return (el.matches("button, [role=button], a[class*=btn i], a[class*=button i], input[type=submit]") || looksLikeButton(el)) && r.height >= 24 && fill(el, getComputedStyle(el)); });
   const targets = { button: btnTarget, input: first("input:not([type=hidden]):not([type=submit]):not([type=checkbox]):not([type=radio]), textarea"), link: first("main a, article a, p a") };
   for (const [k, el] of Object.entries(targets)) el?.setAttribute("data-atelier-state", k);
 
@@ -132,7 +135,7 @@ function probe() {
     layout: { maxWidths: maxWidths.top(5) },
     components, voice, stateTargets: Object.keys(targets).filter((k) => targets[k]),
     pageBackground: pageBg(),
-    brand: { siteName: meta('meta[property="og:site_name"]') || document.title.split(/\s[|–—-]\s/).pop().trim(), themeColor: hex(meta('meta[name="theme-color"]')), favicon: document.querySelector('link[rel~="icon"]')?.getAttribute("href") || null, logos },
+    brand: { siteName: meta('meta[property="og:site_name"]') || ((parts) => parts.find((t) => location.hostname.includes(t.toLowerCase().replace(/\s+/g, ""))) ?? parts.at(-1))(document.title.split(/\s[|–—-]\s/).map((t) => t.trim())), themeColor: hex(meta('meta[name="theme-color"]')), favicon: document.querySelector('link[rel~="icon"]')?.getAttribute("href") || null, logos },
   };
 }
 
@@ -281,7 +284,7 @@ export function designDraft(report) {
   const muted = common.find((c) => c !== onSurface && contrast(c, surface) < contrast(onSurface, surface) && contrast(c, surface) >= 2);
   const buttons = pages.flatMap((p) => p.components.buttons).filter((b) => solid(b.background) && b.background !== surface);
   // A saturated accent wins; a monochrome site's primary is its strongest filled button.
-  const primary = all((p) => p.colors.accent).map((x) => x.value).find(solid) ?? [...buttons].sort((a, b) => contrast(b.background, surface) - contrast(a.background, surface))[0]?.background ?? onSurface;
+  const primary = all((p) => p.colors.accent).filter((x) => x.weight >= 2).map((x) => x.value).find(solid) ?? [...buttons].sort((a, b) => contrast(b.background, surface) - contrast(a.background, surface))[0]?.background ?? onSurface;
   const btn = buttons.find((b) => b.background === primary) ?? buttons[0];
   const onPrimary = btn?.background === primary && solid(btn.color) ? btn.color : contrast("#ffffff", primary) >= contrast("#000000", primary) ? "#ffffff" : "#000000";
   const card = pages.flatMap((p) => p.components.cards)[0];

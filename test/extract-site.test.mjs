@@ -44,7 +44,8 @@ test("extracts tokens, type, spacing, radius, motion, breakpoints and brand asse
     assert.equal(p.easing[0].value, "cubic-bezier(0.4, 0, 0.2, 1)");
     assert.deepEqual(p.breakpoints.map((b) => b.value), ["768px", "1200px"]);
     assert.equal(p.layout.maxWidths[0].value, "1120px");
-    assert.equal(p.components.buttons[0].radius, "8px");
+    assert.equal(p.components.buttons.find((b) => b.background === "#0f766e").radius, "8px");
+    assert.ok(p.components.buttons.some((b) => b.background === "#e5e5e6"), "a filled link with a hashed class counts as a button");
     assert.equal(p.dark.supported, true);
     assert.equal(p.dark.background, "#0b0f14");
     assert.equal(p.brand.siteName, "Fixture Co");
@@ -79,10 +80,10 @@ test("extracts tokens, type, spacing, radius, motion, breakpoints and brand asse
   }
 });
 
-test("draft for a monochrome site takes primary from its strongest filled button", () => {
+test("draft for a monochrome site takes primary from its strongest filled button, not a one-off accent", () => {
   const page = {
     url: "https://mono.example/", pageBackground: "#ffffff", customProperties: {}, fontsLoaded: [], breakpoints: [], crossOriginSheets: 0, consentHidden: 0,
-    colors: { text: [{ value: "#737373", weight: 900 }, { value: "#0a0a0a", weight: 400 }], background: [], border: [], accent: [] },
+    colors: { text: [{ value: "#737373", weight: 900 }, { value: "#0a0a0a", weight: 400 }], background: [], border: [], accent: [{ value: "#e4f222", weight: 1 }] },
     type: { body: { family: "Inter", size: "16px", weight: "400", lineHeight: "24px", letterSpacing: "normal" } },
     spacing: [{ value: "8px", weight: 10 }], radii: [{ value: "6px", weight: 5 }], shadows: [], motion: [], easing: [], layout: { maxWidths: [] },
     components: { buttons: [{ background: "#f5f5f5", color: "#0a0a0a", radius: "6px", padding: "8px 12px", height: "36px" }, { background: "#171717", color: "#fafafa", radius: "6px", padding: "8px 16px", height: "36px" }], inputs: [], cards: [] },
