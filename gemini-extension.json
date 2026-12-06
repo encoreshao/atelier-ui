@@ -1,5 +1,5 @@
 {
   "name": "atelier-ui",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "description": "Makes AI-generated frontend UI look and work like a designer made it: build, steer and audit pages against your PRODUCT.md and DESIGN.md, verified with a slop linter and a headless browser check."
 }
