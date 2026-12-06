@@ -34,7 +34,7 @@ Show one proposal list, highest value first. For each item give the kind and a o
 
 ## Write
 
-1. Apply the approved diffs to `DESIGN.md` only. Keep it under about 150 lines and cite token names, not values.
+1. Apply the approved diffs to `DESIGN.md` only. Keep the YAML values equal to what the token files resolve to, and the prose naming code tokens in backticks. Keep it under about 200 lines.
 2. If `token_files` changed, or the doc now matches the code, recompute with `check-memory.mjs --hash <token files>` and update `source_hash` and `generated_at`.
 3. Append to `.atelier/design-log.md`: the date, then each item with its kind, its decision and a one-line reason.
 4. Move the handled entries out of `.atelier/design-proposals.md` and into the log. Leave unhandled ones in place.

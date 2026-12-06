@@ -44,6 +44,6 @@ A default is earned back when all three hold:
 
 1. **It serves the job:** remove it and the user loses information or orientation, not just decoration. A stepper's numbered markers are a sequence, so they stay. A status table's colored left edge may be the only scannable status cue at 40 rows, so it can stay if it is also expressed in text.
 2. **It comes from the product's world:** a fintech's chart gradient that encodes value, not a gradient because hero sections have one.
-3. **It is recorded:** add it to `DESIGN.md` (signature element or rules), or waive the lint rule with a reason in `.atelier/waivers.json`.
+3. **It is recorded:** add it to `DESIGN.md` (the signature in Overview, or Do's and Don'ts), or waive the lint rule with a reason in `.atelier/waivers.json`.
 
 Otherwise, rewrite the element.

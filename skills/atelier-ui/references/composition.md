@@ -12,7 +12,7 @@ A reference shows a composition and a mood. It also carries props, invented cont
 2. **List every prop and classify it:** keep (serves the job, real data exists), replace (good slot, invented content), drop (decoration). Use the table in "Props to question".
 3. **List what the shot cannot show.** Mobile layout, states, focus, contrast on imagery, nav text size, motion, load weight. Plan each one.
 4. **Translate into the project.** Use the project's tokens, components and type; take the structure, not the brand, logo, imagery or copy. A reference with a different palette is a composition reference, not a palette.
-5. **Record it.** If the composition becomes this product's signature, add it to `DESIGN.md` under Signature.
+5. **Record it.** If the composition becomes this product's signature, add it to `DESIGN.md` as the signature in Overview.
 
 State in the plan: "From the reference: keep X, replace Y with Z, drop W."
 

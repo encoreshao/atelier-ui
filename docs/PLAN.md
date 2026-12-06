@@ -123,3 +123,13 @@ Trigger test re-run after the merge: 51/51 on Haiku (see `evals/results-2026-12-
 atelier-ui installs as a plugin from `encoreshao/atelier-ui`: Claude Code (`.claude-plugin/plugin.json` + `marketplace.json`), Codex (`.codex-plugin/plugin.json` + `.agents/plugins/marketplace.json`) and Gemini CLI (`gemini-extension.json`). Every manifest points at `skills/`. `test/manifests.test.mjs` keeps names and versions in step.
 
 Verified: `claude plugin validate .` passes, and a local marketplace install into a throwaway config loads the one skill (~200 always-on tokens), with scripts running from the installed copy. Not verified: the Codex install (the local CLI is 0.46, which has no plugin command) and the Gemini install (CLI not installed). License: MIT.
+
+## Part G. Generative DESIGN.md (2026-12-06)
+
+`DESIGN.md` was a list of rules and a role-to-token map; an agent could not build a new screen from it. It now follows the open DESIGN.md format: YAML tokens (colours, typography levels, spacing, radii, motion) and component recipes that reference them, then ten prose sections including Voice & Content Strategy and Do's and Don'ts. `token_files` and `source_hash` stay for drift checks. Studied for this: dembrandt (site token extraction) and the format's own linter. Nothing was added as a dependency; the useful parts are reimplemented in the skill's scripts:
+
+- `check-memory`: a small YAML reader, plus format checks (missing primary or typography, broken `{token}` references, component contrast with hex, rgb and OKLCH support, missing, duplicate or out-of-order sections, `omitted`, units). The old `copied-value` rule is gone: values now belong in the YAML.
+- `extract-site`: hides fixed cookie and consent overlays (never accepts them), captures hover and focus states with forced pseudo-classes, samples copy voice, skips horizontal margins (auto-centring skewed the spacing scale), and writes `DESIGN.draft.md` with roles, levels, scales and component recipes. Monochrome sites take primary from their strongest filled button.
+- Template, eval seed, and the init, site, evolve, build and tokens references updated. Tests: 60 pass. Checked by hand on ui.shadcn.com.
+
+Not done: class-based dark mode, states beyond hover and focus, multi-page merging beyond summed tallies.

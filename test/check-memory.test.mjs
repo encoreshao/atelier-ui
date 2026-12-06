@@ -5,7 +5,7 @@ import { mkdtempSync, writeFileSync, mkdirSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { checkMemory, hashFiles } from "../skills/atelier-ui/scripts/check-memory.mjs";
+import { checkMemory, hashFiles, yaml, contrast, designFindings } from "../skills/atelier-ui/scripts/check-memory.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const cli = join(root, "skills/atelier-ui/scripts/check-memory.mjs");
@@ -31,7 +31,22 @@ en, fr. WCAG 2.2 AA.
 Data-heavy.
 `;
 
-const SECTIONS = "## Type\n## Spacing\n## Radius\n## Elevation\n## Motion\n## Anti-references\n## Signature\n";
+const SECTIONS = ["Overview", "Colors", "Typography", "Layout", "Elevation & Depth", "Shapes", "Motion & Micro-interaction", "Voice & Content Strategy", "Components", "Do's and Don'ts"].map((h) => `## ${h}\ntext\n`).join("");
+const TOKENS = `name: Kitchen
+colors:
+  primary: "#1F4D3A"
+  on-primary: "#FFFFFF"
+typography:
+  body-md:
+    fontFamily: system-ui
+    fontSize: 16px
+components:
+  button-primary:
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.on-primary}"
+    typography: "{typography.body-md}"`;
+const design = (tokens = TOKENS, sections = SECTIONS) => `---\n${tokens}\n---\n${sections}`;
+const specRules = (text) => designFindings(text).map((f) => f.rule).sort();
 
 function project({ design, product = PRODUCT, css = ":root { --background: #fff; --primary: #123; }\n" } = {}) {
   const dir = mkdtempSync(join(tmpdir(), "atelier-mem-"));
@@ -43,9 +58,9 @@ function project({ design, product = PRODUCT, css = ":root { --background: #fff;
 token_files: [app/globals.css]
 source_hash: {{HASH}}
 generated_at: 2026-12-06
+${TOKENS}
 ---
-## Roles
-canvas: \`--background\`; action: \`--primary\`
+Surface is \`--background\`; action is \`--primary\`.
 ${SECTIONS}`).replace("{{HASH}}", hash);
   writeFileSync(join(dir, "DESIGN.md"), body);
   return dir;
@@ -75,27 +90,65 @@ test("missing sections and invalid default mode", () => {
   assert.deepEqual(rules(project({ product })), ["invalid-mode", "missing-section"]);
 });
 
-test("unknown token names and copied hex values are flagged", () => {
+test("unknown code token names are flagged; values in the YAML are expected", () => {
   const design = `---
 token_files: [app/globals.css]
 source_hash: {{HASH}}
 generated_at: 2026-12-06
+${TOKENS}
 ---
-## Roles
-canvas: \`--bg-canvas\` (#ffffff)
+Surface is \`--bg-canvas\` (#ffffff).
 ${SECTIONS}`;
-  assert.deepEqual(rules(project({ design })), ["copied-value", "unknown-token"]);
+  assert.deepEqual(rules(project({ design })), ["unknown-token"]);
 });
 
 test("frontmatter problems: none at all, and a missing token file", () => {
-  assert.deepEqual(rules(project({ design: `## Roles\n${SECTIONS}` })), ["missing-frontmatter"]);
-  const gone = project({ design: `---\ntoken_files:\n  - app/missing.css\nsource_hash: x\ngenerated_at: 2026-12-06\n---\n## Roles\n${SECTIONS}` });
+  assert.deepEqual(rules(project({ design: SECTIONS })), ["missing-frontmatter", "missing-name", "missing-primary", "missing-typography"]);
+  const gone = project({ design: `---\ntoken_files:\n  - app/missing.css\nsource_hash: x\ngenerated_at: 2026-12-06\n${TOKENS}\n---\n${SECTIONS}` });
   assert.deepEqual(rules(gone), ["missing-token-file"]);
 });
 
 test("site-extracted DESIGN.md without token files is noted, not failed for frontmatter", () => {
-  const design = `---\nsource_url: https://example.com\ngenerated_at: 2026-12-06\n---\n## Roles\ncanvas: #ffffff\n${SECTIONS}`;
+  const design = `---\nsource_url: https://example.com\ngenerated_at: 2026-12-06\n${TOKENS}\n---\n${SECTIONS}`;
   assert.deepEqual(rules(project({ design })), ["site-extracted"]);
+});
+
+test("yaml: nested maps, quoted values with comments, inline and block lists", () => {
+  const y = yaml(`name: "A"  # c\nlist: [a, b]\ncolors:\n  light:\n    surface: "#fff"\nomitted:\n  - spacing\n  - section: rounded\n    reason: none\n`);
+  assert.deepEqual(y, { name: "A", list: ["a", "b"], colors: { light: { surface: "#fff" } }, omitted: ["spacing", { section: "rounded", reason: "none" }] });
+});
+
+test("contrast handles hex, rgb and oklch", () => {
+  assert.equal(contrast("#fff", "#000"), 21);
+  assert.equal(contrast("rgb(255, 255, 255)", "#000000"), 21);
+  assert.ok(Math.abs(contrast("oklch(1 0 0)", "#000") - 21) < 0.01);
+  assert.equal(contrast("hsl(0 0% 0%)", "#fff"), null);
+});
+
+test("spec checks: clean file passes", () => {
+  assert.deepEqual(specRules(design()), []);
+});
+
+test("spec checks: broken references, missing primary and typography, bad units", () => {
+  const tokens = `name: K\ncolors:\n  accent: "#123456"\nrounded:\n  md: 6\nmotion:\n  state-change:\n    duration: 0.2s\ncomponents:\n  card:\n    backgroundColor: "{colors.surface}"`;
+  assert.deepEqual(specRules(design(tokens)), ["broken-ref", "invalid-value", "invalid-value", "missing-primary", "missing-typography"]);
+  assert.deepEqual(specRules(design(TOKENS.replace('textColor: "{colors.on-primary}"', 'textColor: "{typography.body-md}"').replace("components:", "colors2:"))), ["broken-ref", "broken-ref"]);
+  assert.deepEqual(specRules(design(`${TOKENS}\n  other:\n    textColor: "{typography}"`)), []);
+  assert.deepEqual(specRules(design(TOKENS.replace('on-primary: "#FFFFFF"', 'on-primary: "{typography.body-md}"'))), ["broken-ref"]);
+});
+
+test("spec checks: component contrast, including oklch values", () => {
+  assert.deepEqual(specRules(design(TOKENS.replace('on-primary: "#FFFFFF"', 'on-primary: "#2A5C47"'))), ["low-contrast"]);
+  assert.deepEqual(specRules(design(TOKENS.replace('"#1F4D3A"', "oklch(0.97 0.01 90)"))), ["low-contrast"]);
+});
+
+test("spec checks: sections missing, omitted, duplicated and out of order", () => {
+  const without = SECTIONS.replace("## Shapes\ntext\n", "");
+  assert.deepEqual(specRules(design(TOKENS, without)), ["missing-section"]);
+  assert.deepEqual(specRules(design(`${TOKENS}\nomitted:\n  - section: rounded\n    reason: square UI`, without)), []);
+  assert.deepEqual(specRules(design(TOKENS, `${SECTIONS}## Colors\nagain\n`)), ["duplicate-section"]);
+  const swapped = SECTIONS.replace("## Colors\ntext\n", "").replace("## Shapes\ntext\n", "## Shapes\ntext\n## Colors\ntext\n");
+  assert.deepEqual(specRules(design(TOKENS, swapped)), ["section-order"]);
 });
 
 test("CLI: exit codes and --hash", () => {

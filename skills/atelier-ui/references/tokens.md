@@ -66,4 +66,4 @@ Dark swaps semantic values, never component code. Check every surface in both th
 
 ## Adding a token
 
-Add one only when a role is missing and will be reused. Add it to every theme block, wire it into Tailwind, and record it in `DESIGN.md` under Roles. Then rerun `check-memory --hash` and update `source_hash` and `generated_at`. That is the only time a route edits `DESIGN.md` without being asked, and only if the file already exists.
+Add one only when a role is missing and will be reused. Add it to every theme block, wire it into Tailwind, and record it in `DESIGN.md`: the value under `colors` in the YAML, and the code token in the Colors prose. Then rerun `check-memory --hash` and update `source_hash` and `generated_at`. That is the only time a route edits `DESIGN.md` without being asked, and only if the file already exists.

@@ -2,6 +2,10 @@
 
 Technical details behind the [README](../README.md): the files the skill writes, its scripts, the optional finish gate, and how the repo is laid out.
 
+## DESIGN.md format
+
+`DESIGN.md` uses the open DESIGN.md format: design tokens in YAML front matter (`colors`, `typography`, `spacing`, `rounded`, `motion`, and `components` recipes that reference them as `{colors.primary}`), then prose sections in a fixed order: Overview, Colors, Typography, Layout, Elevation & Depth, Shapes, Motion & Micro-interaction, Voice & Content Strategy, Components, Do's and Don'ts. A section you don't need goes under `omitted:` with a reason. atelier-ui adds `token_files`, `source_hash` and `generated_at` so it can tell when the code has moved on. See `skills/atelier-ui/templates/DESIGN.md`.
+
 ## Files in your repo
 
 | File | Written by | Commit it? |
@@ -55,10 +59,13 @@ Script details
 - **check-memory** never writes. It reports:
   - missing files or sections, and an invalid default mode
   - a stale `source_hash` (the token files changed since `DESIGN.md` was written)
-  - token names that don't exist, and hex values copied into `DESIGN.md`
+  - code token names cited in `DESIGN.md` that don't exist in the token files
+  - `DESIGN.md` format problems: no `primary` colour, no typography, `{token}` references that don't resolve, component text below 4.5:1 contrast (hex, rgb and oklch), missing or duplicate sections, sections out of order, bad units
 - **extract-site**:
+  - Writes `report.json`, screenshots and `DESIGN.draft.md`: a first draft in the DESIGN.md format, with measured colour roles, typography levels, spacing scale, radii, motion, component recipes (including hover), focus styles and a copy-voice sample. Each section has a token table that traces values to their CSS variable and to where they appear on the page.
+  - Hides fixed cookie and consent overlays before measuring. It never clicks "accept".
   - Public http(s) only, at most 5 URLs, no crawling.
-  - Uses a fresh profile, so no cookies or logins. A cookie banner can skew the results.
+  - Uses a fresh profile, so no cookies or logins. A consent wall that blocks the whole page can still skew the results.
   - Dark mode switched by a CSS class can't be detected; the skill says so rather than guessing.
 - **scan-usage** is read-only. It reads token files from `DESIGN.md`'s `token_files`, or falls back to all CSS. It reports:
   - tokens used, unused and undefined

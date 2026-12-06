@@ -48,14 +48,14 @@ Open your app's repo and ask the way you'd ask a colleague. There are no command
 | "Audit the settings page" | Lists problems by priority, with evidence. Fixes nothing unless you ask |
 | "Build it like this screenshot" | Keeps the layout, uses your brand, drops fake logos and testimonials |
 | "Set up PRODUCT.md and DESIGN.md for this repo" | Writes down who the product is for and its design style |
-| "Generate a DESIGN.md from https://our-site.com" | Measures your live site's colours, fonts and spacing |
+| "Generate a DESIGN.md from https://our-site.com" | Measures your live site and drafts a full design system from it |
 | "Our DESIGN.md is out of date, improve it" | Suggests updates based on how your code really looks |
 
 ## What changes
 
 Your pages stop looking like everyone else's. The skill knows the usual giveaways (gradient headlines, cards inside cards, an icon tile over every heading, invented testimonials) and steers around them, unless your product has a real reason for one.
 
-It follows the design you already have. Two short files at the root of your repo, `PRODUCT.md` and `DESIGN.md`, say who the product is for and how it looks. The skill reads them on every task and offers to write them the first time.
+It follows the design you already have. Two short files at the root of your repo, `PRODUCT.md` and `DESIGN.md`, say who the product is for and how it looks. `DESIGN.md` holds the actual colours, type, spacing and component recipes, in the open DESIGN.md format, so any agent can build a new screen from it. The skill reads both on every task and offers to write them the first time, from your code or from your live site.
 
 It checks its own work. A linter catches problems in the code, and a headless browser catches the rest: a layout that breaks on a small phone, a button you can't reach with the keyboard, grey text too faint to read, a dark mode nobody tried. Each task ends with a short note on what changed, what was checked and what wasn't.
 

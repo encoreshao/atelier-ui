@@ -17,6 +17,14 @@
   .grid { display: grid; gap: 24px; }
   .card { border: 1px solid #e5e7eb; border-radius: var(--radius); padding: 24px; box-shadow: 0 1px 2px rgba(0,0,0,.06); }
   .btn { background: var(--primary); color: #fff; border: 0; border-radius: var(--radius); padding: 8px 16px; font: 600 14px/1.4 Helvetica, Arial, sans-serif; transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1), color 150ms ease; }
+  .btn:hover { background: #115e59; }
+  .btn:focus-visible { outline: 2px solid #0f766e; outline-offset: 2px; }
+  .muted { color: #6b7280; font-size: 14px; }
+  @media (prefers-color-scheme: dark) { .muted { color: #9ca3af; } }
+  label { display: block; font: 500 14px/1.2 Helvetica, Arial, sans-serif; margin: 16px 0 8px; }
+  input { border: 1px solid #d1d5db; border-radius: 6px; padding: 8px 12px; font: 16px Georgia, serif; }
+  input:focus-visible { outline: 2px solid #0f766e; border-color: #0f766e; }
+  #cookie-banner { position: fixed; left: 0; right: 0; bottom: 0; background: #1d4ed8; color: #fff; padding: 16px; }
   .logo { width: 32px; height: 32px; }
 </style>
 </head>
@@ -25,10 +33,20 @@
   <main class="wrap">
     <h1>Fixture headline</h1>
     <p>Body copy that is long enough to count as the main reading text on this page.</p>
+    <p class="muted">Updated daily. Prices in USD.</p>
+    <label for="email">Work email</label><input id="email" type="email" placeholder="you@company.com">
     <div class="grid">
       <section class="card"><h2>First</h2><p>Card text one.</p><button class="btn">Get started</button></section>
       <section class="card"><h2>Second</h2><p>Card text two.</p><button class="btn">Learn more</button></section>
     </div>
   </main>
+  <div id="cookie-banner">We use cookies to improve your experience. <button>Accept all</button></div>
 </body>
+<script>
+  const host = document.createElement("div");
+  host.id = "acme-consent-manager";
+  host.style.cssText = "position: fixed; inset: auto 0 0 0; z-index: 9999";
+  host.attachShadow({ mode: "closed" }).innerHTML = '<div style="background:#7c3aed;color:#fff;padding:16px">Cookies? <button>Accept</button></div>';
+  document.documentElement.appendChild(host);
+</script>
 </html>

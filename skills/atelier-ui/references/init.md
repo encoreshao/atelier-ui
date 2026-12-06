@@ -29,17 +29,18 @@ Copy `templates/PRODUCT.md`. Fill it from the README, existing copy, routes and 
 
 1. **Inventory** token sources: `tailwind.config.*`, `@theme`, `:root`, `.dark`, SCSS variables, `components.json`, `components/ui/`. These become `token_files`.
 2. **Measure** what is used: count distinct colors, font sizes, radii, spacing and shadows (grep hex, `rounded-*`, `text-*`, arbitrary `[...]` values, inline styles). Frequent values are the system; rare ones are drift.
-3. **Map roles to real token names.** Under Roles, write `role: \`--token\`` using the names in `token_files` (for shadcn: `--background`, `--foreground`, `--primary`, `--muted`, `--border`, `--ring`, `--radius`). Cite tokens; do not copy hex values into `DESIGN.md`.
-4. **Explore the domain:** name three defaults this product rejects (with the reason) and its signature element, if it has one. If it has none yet, write `none yet` rather than inventing one.
-5. **Hash:** `node <skill>/scripts/check-memory.mjs --hash <token files...>`, written into `source_hash`, with today's date in `generated_at`.
-6. **Show** the full file to the user and write it only after they agree.
-7. **Drift report:** list one-off values, duplicate components and hard-coded colors, ranked by frequency. Do not fix them during init.
+3. **Write the tokens** into the YAML front matter from `templates/DESIGN.md`: the values the token files resolve to (OKLCH and hex are both fine), named by role (`primary`, `on-primary`, `surface`, `on-surface`, `muted`, `border`, `error`; `light` and `dark` groups when the theme has both). Typography levels, spacing steps, radii and motion come from the measured values in step 2. An agent must be able to build a new screen from the YAML alone.
+4. **Write component recipes** under `components`, from the real components (`components/ui/button.tsx` variants, inputs, cards): background, text colour, typography, radius, padding, height, referencing tokens as `{colors.primary}`. Add `-hover` variants where the code defines them.
+5. **Write the prose** in the template's section order. In Colors, name the code token for each role in backticks (`--primary`), so `check-memory` can verify them. In Voice & Content Strategy, describe the copy the product already uses. In Do's and Don'ts, name three defaults this product rejects (with the reason); in Overview, its signature element, or `none yet` rather than inventing one.
+6. **Hash:** `node <skill>/scripts/check-memory.mjs --hash <token files...>`, written into `source_hash`, with today's date in `generated_at`.
+7. **Show** the full file to the user and write it only after they agree.
+8. **Drift report:** list one-off values, duplicate components and hard-coded colors, ranked by frequency. Do not fix them during init.
 
 Do not invent a new look while extracting.
 
 ## Create DESIGN.md (new product)
 
-Run the build route's steps 2 to 4 ([build.md](build.md)) at the level of the whole product: brief, three rejected defaults, a token plan. Start from the product's domain, type voice and any named style in [directions.md](directions.md), and argue with them. Write the tokens into the theme file first, then `DESIGN.md` citing them, then hash.
+Run the build route's steps 2 to 4 ([build.md](build.md)) at the level of the whole product: brief, three rejected defaults, a token plan. Start from the product's domain, type voice and any named style in [directions.md](directions.md), and argue with them. Write the tokens into the theme file first, then `DESIGN.md` with the same values and component recipes, then hash.
 
 ## Refresh a stale DESIGN.md
 

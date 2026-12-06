@@ -14,7 +14,7 @@ One skill, several routes. Every route reads the project's design memory first a
 ## 1. Preflight (every route)
 
 1. Run `node <skill>/scripts/check-memory.mjs`.
-   - `memory ok`: read `PRODUCT.md` and `DESIGN.md` at the repo root. They override your taste and every default in these references.
+   - `memory ok`: read `PRODUCT.md` and `DESIGN.md` at the repo root. They override your taste and every default in these references. `DESIGN.md` is in the open DESIGN.md format: YAML tokens and component recipes to build from, then prose on how to use them.
    - `missing-file`: continue with the repo's token files and existing screens as the source of truth. Offer the init route once. Never create memory files unless the user asked for init.
    - `stale-design`: tell the user the token files changed since `DESIGN.md` was written. Trust the token files over `DESIGN.md` for values. Do not rewrite `DESIGN.md` unless asked.
 2. Build, steer and audit only: name the **surface** (the page, component or flow) and its **mode**: Persuade, Operate, Read or Experience. Use the task's mode if stated, else the `PRODUCT.md` default, else infer it from the surface and say so. Modes are in [modes.md](references/modes.md).
@@ -41,11 +41,11 @@ If a request spans routes (for example "build a settings page and audit it"), ru
 
 | Script | Use | Exit |
 |---|---|---|
-| `check-memory.mjs [--json]` | Schema and staleness of `PRODUCT.md` / `DESIGN.md`. Read-only. | 0 ok, 1 findings |
+| `check-memory.mjs [--json]` | `PRODUCT.md` / `DESIGN.md` schema, staleness, token references, component contrast, section order. Read-only. | 0 ok, 1 findings |
 | `check-memory.mjs --hash <token files>` | Value for `source_hash` when writing `DESIGN.md`. | 0 |
 | `lint-slop.mjs [paths] [--json]` | Source lint for slop tells and a11y regressions. Pass the files you touched. | 0 clean, 1 findings |
 | `verify-browser.mjs <http://localhost:PORT/path> [--json]` | Headless Chrome: screenshots at 320/390/768/1440, overflow, console, tab walk and focus, contrast, dark, reduced motion, 200% text. Localhost only. | 0 clean, 1 findings |
-| `extract-site.mjs <url> [more urls] [--json]` | Site route: measures a live site's colours, type, spacing, radius, shadows, motion, breakpoints. Public URLs only, at most 5. | 0 ok |
+| `extract-site.mjs <url> [more urls] [--json]` | Site route: measures a live site (colours, type, spacing, radius, shadows, motion, hover and focus states, copy voice) and writes `DESIGN.draft.md`. Public URLs only, at most 5. | 0 ok |
 | `scan-usage.mjs [--json]` | Evolve route: used, unused and undefined tokens; repeated raw values. | 0 ok, 1 findings |
 | `stop-gate.mjs` | Optional Claude Code Stop hook (see README). | 2 blocks |
 

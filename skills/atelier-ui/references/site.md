@@ -22,8 +22,9 @@ node <skill>/scripts/extract-site.mjs <url> [up to 4 more urls] [--json]
 ```
 
 - Pass 2 to 5 URLs of different page types (home, a product or docs page, pricing, a form). One page undercounts the system.
-- Output: a summary, plus `report.json` and screenshots at 1440 and 390 in `.atelier/extract/`. Open the screenshots; they are the check on every number.
-- Fresh browser profile: no cookies, no logins. A cookie banner or consent wall can dominate the measurements. Say so if the screenshots show one.
+- Output: a summary, plus `report.json`, screenshots at 1440 and 390, and `DESIGN.draft.md` in `.atelier/extract/`. Open the screenshots; they are the check on every number.
+- The draft is already in DESIGN.md format: measured colour roles, typography levels, spacing scale, radii, motion, component recipes with hover state, focus styles, and a copy-voice sample. Every section says how confident it is, and `<!-- write: -->` marks what needs judgment. Token tables trace each value: its contrast, the CSS variable that resolves to it, and where it was seen (words of text, share of fill area, borders, buttons). A second colour table lists frequent colours that have no token yet.
+- Fresh browser profile: no cookies, no logins. Fixed cookie and consent overlays are hidden, never accepted; the notes say how many. A consent wall that blocks the page still skews the result: say so if the screenshots show one.
 - Public `http(s)` URLs only, at most 5, no crawling. Do not use it on pages behind a login, and respect the site's terms.
 - Exit 2 is a tool error (no Chrome, bad URL, page failed). Report it; do not write a DESIGN.md from nothing.
 
@@ -31,12 +32,13 @@ node <skill>/scripts/extract-site.mjs <url> [up to 4 more urls] [--json]
 
 **Own site**
 1. If a root `DESIGN.md` exists, do not overwrite it. Show a diff of what the extraction would change and ask, or run the evolve route ([evolve.md](evolve.md)).
-2. If the repo has token files (`globals.css`, `tailwind.config.*`, `tokens.css`), map each role to the real token name and set `token_files`. Then compute `source_hash` with `node <skill>/scripts/check-memory.mjs --hash <token files>`.
-3. If there are no token files yet, set `source_url: <url>` instead of `token_files` and `source_hash`, and write the measured values in the Roles table.
-4. Run `check-memory.mjs`. Fix every finding except `site-extracted`, and `missing-file` for `PRODUCT.md` (the init route writes that: [init.md](init.md)).
+2. Start from `DESIGN.draft.md`. Check each value against the screenshots, rename or merge tokens where the reading below says the raw count misleads, and replace every `<!-- write: -->` with real prose. Keep the confidence lines and the trace tables; fix a table row when you fix its value.
+3. If the repo has token files (`globals.css`, `tailwind.config.*`, `tokens.css`), name the matching code token for each role in the Colors prose (`--primary`), set `token_files`, and compute `source_hash` with `node <skill>/scripts/check-memory.mjs --hash <token files>`. Remove `source_url` and `pages`.
+4. If there are no token files yet, keep `source_url`; the measured values in the YAML are the system until code exists.
+5. Run `check-memory.mjs`. Fix every finding except `site-extracted`, and `missing-file` for `PRODUCT.md` (the init route writes that: [init.md](init.md)).
 
 **Reference site**
-1. Write `design-references/<domain>.md` from the reference template, including the "Brand assets: do not copy" section and the date measured.
+1. Write `design-references/<domain>.md` from the reference template, including the "Brand assets: do not copy" section and the date measured. Use the draft's numbers as evidence; never copy its colour values or component recipes into the user's tokens.
 2. End with "What to borrow": three or fewer structural moves, each phrased so it fits the user's own tokens. The build route applies them.
 
 ## Finish
@@ -53,11 +55,11 @@ Every count in `report.json` is how often a value appears in **computed styles**
 
 ### Confidence labels
 
-Put one label in parentheses after each section heading you write:
+Start each section with one label, on its own line, as `_Confidence: measured._` (headings stay exactly as the format names them):
 
 - **measured**: the value comes straight from `customProperties` or a dominant computed value, and it agrees across pages.
 - **inferred**: you derived it, for example a ratio from sizes, a base unit from a spacing list, or a role from usage.
-- **not measurable**: the extraction cannot see it, for example hover states, class-based dark mode, or anything behind a login. Say what would confirm it.
+- **not measurable**: the extraction cannot see it, for example states other than hover and focus, class-based dark mode, or anything behind a login. Say what would confirm it.
 
 ### Colour roles
 

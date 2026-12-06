@@ -19,7 +19,7 @@ Progress:
 
 Read in this order and stop at the first authoritative source for each question:
 
-1. `PRODUCT.md`, `DESIGN.md` (preflight already ran `check-memory`).
+1. `PRODUCT.md`, `DESIGN.md` (preflight already ran `check-memory`). Build from `DESIGN.md`'s YAML: its colour roles, typography levels, spacing steps and radii are the values to use, through their code tokens, and its `components` recipes are how buttons, inputs and cards look. Follow its Voice section for copy and its Do's and Don'ts as rules.
 2. Token and theme files: `tailwind.config.*`, `@theme` / `:root` / `.dark` blocks, `app/globals.css`, SCSS variables.
 3. Component library: `components.json` (shadcn aliases), `components/ui/`, shared partials, `app/components` (ViewComponent).
 4. Two or three existing screens, for spacing, density and copy tone.
