@@ -7,7 +7,7 @@
     {
       "name": "atelier-ui",
       "description": "Makes AI-generated frontend UI look and work like a designer made it: build, steer and audit pages against your PRODUCT.md and DESIGN.md, verified with a slop linter and a headless browser check.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "source": "./",
       "category": "design"
     }
